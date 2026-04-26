@@ -8,7 +8,8 @@ User=ben
 Group=ben
 WorkingDirectory=/home/ben/projects/tabconf-wallet
 Environment=NODE_ENV=production
-ExecStart=/usr/bin/npm run start
+Environment=PORT=4371
+ExecStart=/home/ben/projects/tabconf-wallet/node_modules/.bin/serve -s dist -l tcp://127.0.0.1:4371 --no-clipboard --no-port-switching
 Restart=on-failure
 RestartSec=5
 
