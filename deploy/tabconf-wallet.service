@@ -4,9 +4,9 @@ After=network.target
 
 [Service]
 Type=simple
-User=www-data
-Group=www-data
-WorkingDirectory=/opt/tabconf-wallet
+User=ben
+Group=ben
+WorkingDirectory=/home/ben/projects/tabconf-wallet
 Environment=NODE_ENV=production
 ExecStart=/usr/bin/npm run start
 Restart=on-failure
@@ -16,8 +16,7 @@ RestartSec=5
 NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict
-ProtectHome=yes
-ReadWritePaths=/opt/tabconf-wallet
+ReadWritePaths=/home/ben/projects/tabconf-wallet
 ProtectKernelTunables=yes
 ProtectKernelModules=yes
 ProtectControlGroups=yes

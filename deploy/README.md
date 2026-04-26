@@ -2,25 +2,23 @@
 
 Static site served by `serve` on `127.0.0.1:4371`, fronted by nginx on port 80.
 
+The systemd unit is set up for the project living at `~ben/projects/tabconf-wallet` and running as user `ben`. Adjust paths/user in `tabconf-wallet.service` and `wallet.nvk.gay.conf` if you deploy elsewhere.
+
 ## Install
 
 ```bash
-# 1. Code → /opt/tabconf-wallet
-sudo git clone https://github.com/benthecarman/tabconf-wallet.git /opt/tabconf-wallet
-sudo chown -R www-data:www-data /opt/tabconf-wallet
+# 1. Build (requires Node 20+) — assuming you cloned to ~/projects/tabconf-wallet
+cd ~/projects/tabconf-wallet
+npm ci
+npm run build
 
-# 2. Build (requires Node 20+)
-cd /opt/tabconf-wallet
-sudo -u www-data npm ci
-sudo -u www-data npm run build
-
-# 3. systemd service
+# 2. systemd service
 sudo cp deploy/tabconf-wallet.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now tabconf-wallet
-sudo systemctl status tabconf-wallet
+systemctl status tabconf-wallet
 
-# 4. nginx
+# 3. nginx
 sudo cp deploy/wallet.nvk.gay.conf /etc/nginx/sites-available/
 sudo ln -s /etc/nginx/sites-available/wallet.nvk.gay.conf /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
@@ -29,10 +27,10 @@ sudo nginx -t && sudo systemctl reload nginx
 ## Update
 
 ```bash
-cd /opt/tabconf-wallet
-sudo -u www-data git pull
-sudo -u www-data npm ci
-sudo -u www-data npm run build
+cd ~/projects/tabconf-wallet
+git pull
+npm ci
+npm run build
 sudo systemctl restart tabconf-wallet
 ```
 
@@ -40,5 +38,5 @@ sudo systemctl restart tabconf-wallet
 
 ```bash
 journalctl -u tabconf-wallet -f
-tail -f /var/log/nginx/wallet.nvk.gay.{access,error}.log
+sudo tail -f /var/log/nginx/wallet.nvk.gay.{access,error}.log
 ```
